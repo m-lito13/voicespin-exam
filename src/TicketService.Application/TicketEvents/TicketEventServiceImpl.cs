@@ -12,23 +12,6 @@ public sealed class TicketEventServiceImpl(
     IUnitOfWork unitOfWork,
     ILogger<TicketEventServiceImpl> logger) : ITicketEventService
 {
-    public async Task<TicketEventBatchResponse> CreateBatchAsync(
-        IReadOnlyCollection<CreateTicketEventRequest> requests, CancellationToken ct)
-    {
-        // One HTTP request = one ambient correlation id (set by CorrelationIdMiddleware), already
-        // flowing into every CreateAsync call below via the logger's scope - nothing extra to thread.
-        var results = new List<TicketEventBatchItemResult>(requests.Count);
-        foreach (var request in requests)
-        {
-            var result = await CreateAsync(request, ct);
-            results.Add(result.IsSuccess
-                ? new TicketEventBatchItemResult(request.EventId, true, result.Value, null, null)
-                : new TicketEventBatchItemResult(request.EventId, false, null, result.Error!.Code, result.Error!.Message));
-        }
-
-        return new TicketEventBatchResponse(results);
-    }
-
     public async Task<Result<TicketEventResponse>> CreateAsync(CreateTicketEventRequest request, CancellationToken ct)
     {
         using var scope = logger.BeginScope(new Dictionary<string, object>

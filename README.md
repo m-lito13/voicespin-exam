@@ -49,7 +49,7 @@ Logs are written to two sinks at once:
 dotnet test
 ```
 
-8 domain unit tests + 7 API integration tests (SQLite in-memory per test run), including the idempotency test
+9 domain unit tests + 12 API integration tests (SQLite in-memory per test run), including the idempotency test
 required by the task.
 
 ## API

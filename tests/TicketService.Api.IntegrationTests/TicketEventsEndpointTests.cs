@@ -175,27 +175,6 @@ public sealed class TicketEventsEndpointTests(TicketApiFactory factory) : IClass
     }
 
     [Fact]
-    public async Task Batch_of_events_returns_a_result_per_event()
-    {
-        var payload = new
-        {
-            events = new[]
-            {
-                CreatedEvent("evt-batch-1", "T-batch-1"),
-                CreatedEvent("evt-batch-2", "T-batch-2")
-            }
-        };
-
-        var response = await _client.PostAsJsonAsync("/api/ticket-events/batch", payload);
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-
-        var body = await response.Content.ReadFromJsonAsync<TicketEventBatchResponse>();
-        Assert.NotNull(body);
-        Assert.Equal(2, body!.Results.Count);
-        Assert.All(body.Results, r => Assert.True(r.Success));
-    }
-
-    [Fact]
     public async Task Requests_get_a_correlationId_response_header_echoing_any_supplied_value()
     {
         const string suppliedCorrelationId = "33333333-3333-3333-3333-333333333333";
@@ -217,24 +196,4 @@ public sealed class TicketEventsEndpointTests(TicketApiFactory factory) : IClass
         Assert.True(Guid.TryParse(values!.Single(), out _));
     }
 
-    [Fact]
-    public async Task Batch_reports_per_item_failures_without_failing_the_whole_batch()
-    {
-        var payload = new
-        {
-            events = new[]
-            {
-                CreatedEvent("evt-batch-mixed-1", "T-batch-mixed-1"),
-                StatusChangedEvent("evt-batch-mixed-2", "T-does-not-exist", "InProgress", "2026-10-20T10:30:00Z")
-            }
-        };
-
-        var response = await _client.PostAsJsonAsync("/api/ticket-events/batch", payload);
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-
-        var body = await response.Content.ReadFromJsonAsync<TicketEventBatchResponse>();
-        Assert.NotNull(body);
-        Assert.True(body!.Results.Single(r => r.EventId == "evt-batch-mixed-1").Success);
-        Assert.False(body.Results.Single(r => r.EventId == "evt-batch-mixed-2").Success);
-    }
 }

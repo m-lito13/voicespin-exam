@@ -26,19 +26,4 @@ public sealed class TicketEventsController(
 
         return CreatedAtAction(nameof(TicketsController.GetById), "Tickets", new { ticketId = result.Value.TicketId }, result.Value);
     }
-
-    [HttpPost("batch")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<TicketEventBatchResponse>> CreateBatch(CreateTicketEventsBatchRequest request, CancellationToken ct)
-    {
-        logger.LogInformation("Received ticket event batch of {Count} events", request.Events.Count);
-
-        var result = await ticketEvents.CreateBatchAsync(request.Events, ct);
-
-        logger.LogInformation("Processed ticket event batch: {SuccessCount}/{Total} succeeded",
-            result.Results.Count(r => r.Success), result.Results.Count);
-
-        return Ok(result);
-    }
 }
