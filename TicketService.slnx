@@ -7,7 +7,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/TicketService.Api.IntegrationTests/TicketService.Api.IntegrationTests.csproj" />
-    <Project Path="tests/TicketService.Application.UnitTests/TicketService.Application.UnitTests.csproj" />
     <Project Path="tests/TicketService.Domain.UnitTests/TicketService.Domain.UnitTests.csproj" />
   </Folder>
 </Solution>

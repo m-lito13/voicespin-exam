@@ -87,8 +87,7 @@ Implemented: both endpoints above, DB-level idempotency, SQLite persistence, aut
 validation + not-found cases).
 
 Out of scope per the task's "not required" list, and genuinely not built here: a real queue/RabbitMQ, a Worker
-process, Oracle, a React/Angular UI, Docker/Kubernetes/CI-CD. The production design for the queue + Worker side is
-described in `ANSWERS.md` Part A.1.
+process, Oracle, a React/Angular UI, Docker/Kubernetes/CI-CD. 
 
 ## Known simplifications
 
