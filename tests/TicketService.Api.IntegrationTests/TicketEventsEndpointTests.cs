@@ -156,6 +156,25 @@ public sealed class TicketEventsEndpointTests(TicketApiFactory factory) : IClass
     }
 
     [Fact]
+    public async Task A_second_distinct_created_event_for_the_same_ticketId_is_rejected()
+    {
+        const string ticketId = "T-double-create-1";
+        var firstCreate = await _client.PostAsJsonAsync(
+            "/api/ticket-events", CreatedEvent("evt-double-create-1", ticketId));
+        Assert.Equal(HttpStatusCode.Created, firstCreate.StatusCode);
+
+        // A different EventId carrying the same ticketId: not a replay, so the EventId-based
+        // idempotency check alone would let it through.
+        var secondCreate = await _client.PostAsJsonAsync(
+            "/api/ticket-events", CreatedEvent("evt-double-create-2", ticketId));
+
+        Assert.Equal(HttpStatusCode.Conflict, secondCreate.StatusCode);
+
+        var ticket = await _client.GetFromJsonAsync<TicketResponse>($"/api/tickets/{ticketId}");
+        Assert.Equal("Open", ticket!.Status);
+    }
+
+    [Fact]
     public async Task Batch_of_events_returns_a_result_per_event()
     {
         var payload = new
