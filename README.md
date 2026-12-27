@@ -74,7 +74,8 @@ Rules enforced:
 - `eventId`, `ticketId`, `type`, `status`, `occurredAt` are required; `type` must be `Created` or `StatusChanged`.
 - `Created` requires `status: Open` plus a non-empty `subject` and `customerId`, and creates the ticket.
 - `StatusChanged` requires `status: InProgress` or `Resolved` (no `subject`/`customerId` required), and the ticket
-  must already exist.
+  must already exist. `Resolved` can follow either `Open` or `InProgress` directly — `InProgress` isn't mandatory
+  first. `Resolved` is terminal: once a ticket is `Resolved`, no further status change is accepted.
 - **Idempotency:** the same `eventId` is only ever applied once, even under concurrent re-delivery. `EventId` is the
   primary key of the `TicketEvents` table, so a repeat is a DB-level no-op, not just an application-level check — see
   `TicketEventServiceImpl.CreateAsync` and `ANSWERS.md` Part A.3 for why the check alone isn't enough.
