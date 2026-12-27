@@ -33,6 +33,16 @@ dotnet run --project src/TicketService.Api
 The API listens on `http://localhost:5100` (see `appsettings.json`). Swagger/OpenAPI is exposed at `/openapi/v1.json`
 in Development.
 
+## Logging
+
+Logging is via Serilog, configured in `appsettings.json`.
+
+Logs are written to two sinks at once:
+- **Console** — stdout, for when you're running with `dotnet run`.
+- **File** — `logs/log-.txt`, relative to the working directory the app is started from (i.e.
+  `src/TicketService.Api/logs/` when run via `dotnet run --project src/TicketService.Api` from the repo root). Rolls
+  over to a new file daily (`rollingInterval: Day`), e.g. `log-20261227.txt`.
+
 ## Running the tests
 
 ```bash

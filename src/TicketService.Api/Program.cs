@@ -9,26 +9,8 @@ using TicketService.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// builder.Host.UseSerilog((context, config) => config
-//     .ReadFrom.Configuration(context.Configuration)
-//     .WriteTo.Console(
-//         outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] ({SourceContext}) {Message:lj} {Properties:j}{NewLine}{Exception}"));
-
-    builder.Host.UseSerilog((context, config) => config
-    .ReadFrom.Configuration(context.Configuration)
-    .WriteTo.Console(
-        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] ({SourceContext}) {Message:lj} {Properties:j}{NewLine}{Exception}")
-        .WriteTo.File(
-            "logs/log-.txt",
-            rollingInterval: RollingInterval.Day,
-            outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] ({SourceContext}) {Message:lj} {Properties:j}{NewLine}{Exception}"));
-
-
-    //To enable file logging, uncomment the following lines and ensure the "Serilog" section is present in appsettings.json
-    // .WriteTo.File(
-    //     "logs/log-.txt",
-    //     rollingInterval: RollingInterval.Day,
-    //     outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] ({SourceContext}) {Message:lj} {Properties:j}{NewLine}{Exception}"));
+builder.Host.UseSerilog((context, config) => config
+    .ReadFrom.Configuration(context.Configuration));
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
