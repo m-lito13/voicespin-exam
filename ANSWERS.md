@@ -26,6 +26,15 @@ There should be Another Separate worker on consumer side
 1) On receiving message - handle message ( possible additional DB updates ) + update outbox item to "Handled"
 2) send Ack to RabbitMq 
 
+Regarding duplication: 
+indepontency key should be used . EventID can be used as indepontency key . 
+Will be stored in DB. Before handling - check existance - If exists - return item with HTTP code 200 . 
+If not exists - handle. Check and handle ( DB update) - should be same transaction.
+
+EventID - can be served as correlationID  (generated as GUID or can be from http header X-Correlation-Id). The correlationID can be passed to other methods for logging. 
+For structured logging Serilog can be used  
+
+
 Question 2: 
 
 SELECT *
