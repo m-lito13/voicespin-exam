@@ -19,19 +19,6 @@ public sealed record TicketEventResponse(
     string Status,
     DateTimeOffset OccurredAt);
 
-public sealed record CreateTicketEventsBatchRequest(
-    [Required, MinLength(1)] IReadOnlyCollection<CreateTicketEventRequest> Events);
-
-public sealed record TicketEventBatchItemResult(
-    string EventId,
-    bool Success,
-    TicketEventResponse? Event,
-    string? ErrorCode,
-    string? ErrorMessage);
-
-public sealed record TicketEventBatchResponse(
-    IReadOnlyList<TicketEventBatchItemResult> Results);
-
 internal static class TicketEventMappings
 {
     public static TicketEventResponse ToResponse(this TicketEvent ticketEvent) =>
